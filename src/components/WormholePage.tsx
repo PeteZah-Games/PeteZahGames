@@ -89,6 +89,7 @@ export default function WormholePage() {
         <iframe
           title="Wormhole browser"
           src={session.iframeUrl}
+          sandbox={new URL(session.iframeUrl).origin === window.location.origin ? "allow-scripts allow-forms" : undefined}
           referrerPolicy="no-referrer"
           className="min-h-0 w-full flex-1 border-0"
           allowFullScreen

@@ -64,3 +64,12 @@ it("retires an expired frame and waits for the visitor to restart", async () => 
   expect(screen.getByText("Start a new session")).toBeInTheDocument();
   expect(request).toHaveBeenCalledTimes(1);
 });
+
+it("preserves the issued URL and sandboxes a same-origin path rewrite", async () => {
+  const iframeUrl = window.location.origin + "/portal/frame/?token=test&enc=1";
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ iframeUrl, expiresIn: 3600 })));
+  render(<WormholePage />);
+  const frame = await screen.findByTitle("Wormhole browser");
+  expect(frame).toHaveAttribute("src", iframeUrl);
+  expect(frame).toHaveAttribute("sandbox", "allow-scripts allow-forms");
+});

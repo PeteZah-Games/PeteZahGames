@@ -47,6 +47,15 @@ npm install
 npm start
 ```
 
+### Wormhole path rewrite
+
+1. Include [the Nginx snippet](backend/wormhole/nginx-portal.snippet.conf) in the public site's HTTPS server block. Run `nginx -t` before reloading. The snippet uses the Debian/Ubuntu CA bundle path.
+2. In the [Wormhole dashboard](https://wormhole.internetbowser.com/dashboard), choose **Same-domain path rewrite**, enter the public site's hostname and the prefix `/portal`, and leave **Encode target URLs in path segments** enabled.
+3. Publish `wormhole-verify=<dashboard token>` as a TXT record at `_wormhole-verify.<hostname>`, or serve that same line at `https://<hostname>/.well-known/wormhole-verify.txt`. Then click **Verify now** in the dashboard.
+4. Open a new Wormhole session. Its iframe URL should start with `https://<hostname>/portal/frame/`. Try browsing to `https://example.com/` and confirm the target URL is encoded under `/portal/p/`.
+
+Keep `WORMHOLE_API_ORIGIN` pointed at the primary Wormhole API. The path rewrite uses v1 browsing and does not support the v2 tunnel or WebSockets. The sandbox gives proxied content an opaque origin, which limits access to the site's cookies, storage, and APIs. Some sites that require those browser capabilities may fail.
+
 ### pnpm
 
 If you're using pnpm, run the following commands:
