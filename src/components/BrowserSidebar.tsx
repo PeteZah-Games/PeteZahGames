@@ -15,6 +15,7 @@ import {
   AppWindow,
   MessageCircle,
   Monitor,
+  Orbit,
   Wrench,
 } from "lucide-react";
 import { TabList } from "@/components/TabItem";
@@ -97,6 +98,24 @@ export default function Sidebar({
 
   const expandedWidth = isPhone ? 200 : 260;
   const collapsedWidth = isPhone ? 48 : 56;
+
+  const wormholeButton = (
+    <button
+      type="button"
+      title="Wormhole proxy (Beta)"
+      aria-label="Wormhole proxy (Beta)"
+      onClick={() => onNavigate("petezah://wormhole")}
+      className={`flex items-center rounded-lg text-white/80 hover:bg-white/[0.08] transition-colors ${
+        collapsed ? "w-9 flex-col gap-0.5 py-1" : "w-full gap-2 px-2 py-2 mb-1 text-xs"
+      }`}
+    >
+      <Orbit size={15} className="text-sky-300" />
+      {!collapsed && <span>Wormhole</span>}
+      <span className={`rounded bg-sky-400/15 px-1 font-semibold uppercase tracking-wide text-sky-200 ${
+        collapsed ? "text-[8px]" : "ml-auto text-[10px]"
+      }`}>Beta</span>
+    </button>
+  );
 
   return (
     <motion.aside
@@ -189,9 +208,10 @@ export default function Sidebar({
           </div>
 
           <div
-            className="flex flex-col items-center gap-0.5 py-2 flex-shrink-0"
+            className="flex flex-col items-center gap-0.5 py-2 flex-shrink-0 max-h-[calc(100%-3rem)] overflow-y-auto scrollbar-none [&>button]:shrink-0"
             style={{ borderTop: "1px solid hsla(210, 40%, 80%, 0.08)" }}
           >
+            {wormholeButton}
             {SIDEBAR_FEATURES.map(({ icon: Icon, label, url }) => (
               <button
                 key={label}
@@ -265,9 +285,10 @@ export default function Sidebar({
           </div>
 
           <div
-            className="px-2 py-1 flex-shrink-0"
+            className="px-2 py-1 flex-shrink-0 max-h-[calc(100%-3rem)] overflow-y-auto scrollbar-none"
             style={{ borderTop: "1px solid hsla(210, 40%, 80%, 0.08)" }}
           >
+            {wormholeButton}
             <div className="grid grid-cols-4 gap-x-0 gap-y-0 mb-1.5 sidebar-feature-grid">
               {SIDEBAR_FEATURES.map(({ icon: Icon, label, url }) => (
                 <button

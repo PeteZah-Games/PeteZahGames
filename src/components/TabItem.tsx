@@ -58,6 +58,7 @@ const TabItem = forwardRef<HTMLDivElement, TabItemProps>(
       [hrefs.mo()]: "MV",
       "petezah://firefox": "VM",
       "petezah://vm": "VM",
+      "petezah://wormhole": "W",
       [hrefs.gv()]: "GV",
       "petezah://settings": "S",
       "petezah://account": "AC",

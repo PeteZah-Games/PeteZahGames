@@ -63,6 +63,7 @@ const MusicPage = lazy(() => import("./MusicPage"));
 const ChatPage = lazy(() => import("./ChatPage"));
 const MoviesPage = lazy(() => import("./MoviesPage"));
 const FirefoxVmPage = lazy(() => import("./FirefoxVmPage"));
+const WormholePage = lazy(() => import("./WormholePage"));
 const AdViewerPage = lazy(() => import("./AdViewerPage"));
 const AppViewerPage = lazy(() => import("./AppViewerPage"));
 const ChangelogPage = lazy(() => import("./ChangelogPage"));
@@ -1492,6 +1493,14 @@ function TabPane({
       </TabPaneShell>
     );
   }
+  if (tab.url === "petezah://wormhole") {
+    return (
+      <TabPaneShell visible={isVisible}>
+        <WormholePage />
+      </TabPaneShell>
+    );
+  }
+
   if (tab.url === "petezah://tools" || tab.url.startsWith("petezah://tools?")) {
     return (
       <TabPaneShell visible={isVisible}>

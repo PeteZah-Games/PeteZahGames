@@ -35,7 +35,7 @@ import {
   getAdminRouteMetricsHandler,
   getAdminErrorsHandler,
 } from './api/admin-dashboard.js';
-import { authLimiter, signinLimiter, createApiLimiter, createAiLimiter, signupLimiter, localStorageLimiter, pfpLimiter, securityActionLimiter, adminOverviewLimiter, aiConversationsLimiter, musicBrowseLimiter, musicSearchLimiter, musicPlayLimiter, musicStreamLimiter } from './middleware/rate-limit.js';
+import { authLimiter, signinLimiter, createApiLimiter, createAiLimiter, signupLimiter, localStorageLimiter, pfpLimiter, securityActionLimiter, adminOverviewLimiter, aiConversationsLimiter, musicBrowseLimiter, musicSearchLimiter, musicPlayLimiter, musicStreamLimiter, wormholeLimiter } from './middleware/rate-limit.js';
 import challengeRouter from './routes/challenge.js';
 import aiRouter from './routes/ai.js';
 import moviesRouter from './routes/movies.js';
@@ -50,6 +50,7 @@ import db from './db.js';
 import { signupHandler } from './api/signup.js';
 import { signinHandler } from './api/signin.js';
 import { signoutHandler } from './api/signout.js';
+import { wormholeSessionHandler } from './api/wormhole.js';
 import { getMeHandler, updateProfileHandler, uploadAvatarHandler, uploadBannerHandler, getPublicProfileHandler } from './api/user.js';
 import { getSettingsHandler, saveSettingsHandler } from './api/settings.js';
 import {
@@ -542,6 +543,7 @@ app.post('/api/achievements/event', achievementEventLimiter, achievementEventHan
 app.get('/api/admin/badges', getBadgeCatalogHandler);
 app.post('/api/admin/users/:id/badges', adminBadgeLimiter, adminSetUserBadgeHandler);
 
+app.post('/api/wormhole/session', wormholeLimiter, wormholeSessionHandler);
 app.post('/api/firefox-vm/heartbeat', firefoxVmLimiter, firefoxVmHeartbeatHandler);
 app.post('/api/firefox-vm/end', firefoxVmLimiter, firefoxVmEndHandler);
 app.get('/api/admin/firefox-vm/live', getFirefoxVmLiveHandler);

@@ -78,6 +78,15 @@ export const aiConversationsLimiter = rateLimit({
   message: { error: 'Too many AI chat requests. Slow down.' },
 });
 
+export const wormholeLimiter = rateLimit({
+  windowMs: 60_000,
+  max: 10,
+  keyGenerator: (req) => req.session?.user?.id || toIPv4(null, req),
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many Wormhole sessions. Try again in a minute.' },
+});
+
 export const musicStreamLimiter = rateLimit({
   windowMs: 60_000,
   max: 4800,

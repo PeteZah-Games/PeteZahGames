@@ -18,6 +18,7 @@ import {
   Film,
   AppWindow,
   Monitor,
+  Orbit,
   MessageCircle,
   Plus,
   ZoomIn,
@@ -736,6 +737,7 @@ export default function Toolbar({
                     { label: marks.music(), icon: Music, url: hrefs.mu() },
                     { label: marks.movies(), icon: Film, url: hrefs.mo() },
                     { label: "VM", icon: Monitor, url: "petezah://vm" },
+                    { label: "Wormhole (Beta)", icon: Orbit, url: "petezah://wormhole" },
                     { label: "Chat", icon: MessageCircle, url: "petezah://chat" },
                     { label: "Tools", icon: Wrench, url: "petezah://tools", kbd: sc.tools },
                   ] as const).map((item) => (

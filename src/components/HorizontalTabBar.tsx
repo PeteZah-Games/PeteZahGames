@@ -17,6 +17,7 @@ function tabMark(tab: Tab) {
       [hrefs.mu()]: "M",
       [hrefs.mo()]: "MV",
       "petezah://vm": "VM",
+      "petezah://wormhole": "W",
       "petezah://firefox": "VM",
       "petezah://tools": "T",
       "petezah://history": "H",
