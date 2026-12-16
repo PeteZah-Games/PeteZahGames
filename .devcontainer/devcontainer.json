@@ -1,0 +1,3 @@
+{
+    "postStartCommand": "./run.sh"
+} 

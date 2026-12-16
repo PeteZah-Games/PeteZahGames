@@ -29,6 +29,21 @@ you can get more links in our [Discord Server](https://discord.gg/unrestricted)
 > hosting. These apply to (but not limited to): Netlify, Vercel, GitHub Pages,
 > and Cloudflare Pages
 
+### Local development
+
+With Node.js 22 or newer and dependencies installed, start the frontend and
+backend together with:
+
+```bash
+./run.sh
+```
+
+Open [http://localhost:8080](http://localhost:8080). The frontend is also
+available directly at [http://localhost:3000](http://localhost:3000). Set
+`TMDB_API_KEY` before running if you want movie metadata features to use a
+configured TMDB key. You can override the default ports with `PORT` and
+`VITE_PORT`.
+
 ## Server Deployment
 
 To host this example on your server/pc, you must run the following commands:

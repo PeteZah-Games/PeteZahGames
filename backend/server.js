@@ -26,7 +26,7 @@ import { createCorsConfig, createSecurityHeaders, createUploadGuard, wrapCrossSi
 import { attachSvgSessionSid, injectSvgSessionCookie } from './utils/svg-session.js';
 import { ddosShield } from './security/ddos-shield.js';
 import { toIPv4, systemState, createGateMiddleware, createMemoryProtection, checkCircuitBreaker, checkSystemPressure, cleanupSecurityMaps, isTrustedWS, adjustPowDifficulty, isKillSwitchUrlExempt, updateIPReputation, getTokenSecret } from './middleware/security.js';
-import { assertProductionSecrets } from './utils/secrets.js';
+import { assertProductionSecrets } from './utils/env-config.js';
 import { setShieldRef } from './utils/shield-ref.js';
 import {
   getAdminOverviewHandler,

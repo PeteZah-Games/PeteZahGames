@@ -3,7 +3,7 @@ import rateLimit from 'express-rate-limit';
 import db from '../db.js';
 import { getClientIP } from '../utils/client-ip.js';
 import { toIPv4 } from '../middleware/security.js';
-import { getAppPepper } from '../utils/secrets.js';
+import { getAppPepper } from '../utils/env-config.js';
 import { isAdFreeRequest } from './premium.js';
 
 const WINDOW_MS = 5 * 60 * 1000;
