@@ -1,6 +1,6 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'crypto';
 import * as OTPAuth from 'otpauth';
-import { getAppPepper } from './secrets.js';
+import { getAppPepper } from './env-config.js';
 
 function totpKey() {
   return createHash('sha256').update(getAppPepper('totp')).digest();
